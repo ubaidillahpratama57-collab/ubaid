@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terima Kasih Sahabatku 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #5B9BD5;
+    --blue-light: #A8D4F5;
+    --blue-soft: #D6EEFF;
+    --purple: #8B6FC7;
+    --purple-light: #C4ABEE;
+    --purple-soft: #EDE6FF;
+    --white: #FFFFFF;
+    --cream: #F8F6FF;
+    --text-dark: #2D1B6B;
+    --text-mid: #5A4A8A;
+    --text-light: #8F80B8;
+    --glow-blue: rgba(91, 155, 213, 0.5);
+    --glow-purple: rgba(139, 111, 199, 0.5);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a0533 0%, #0d2a5c 40%, #1a0533 70%, #0a1a3a 100%);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── STARS ── */
+  #stars-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── CONFETTI ── */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+  }
+
+  /* ── LAYOUT ── */
+  main { position: relative; z-index: 1; }
+
+  section { padding: 80px 20px; }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── MUSIC BUTTON ── */
+  #music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(12px);
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    color: white;
+    box-shadow: 0 0 18px var(--glow-blue);
+  }
+  #music-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 30px var(--glow-purple);
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px 60px;
+  }
+
+  .hero-emoji {
+    font-size: clamp(3rem, 8vw, 5rem);
+    animation: float 3s ease-in-out infinite;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  .hero-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    background: linear-gradient(90deg, var(--blue-light), var(--white), var(--purple-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 24px;
+    text-shadow: none;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    color: rgba(255,255,255,0.75);
+    max-width: 620px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .scroll-hint {
+    margin-top: 10px;
+    animation: bounce 2s infinite;
+    font-size: 1.5rem;
+    opacity: 0.5;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ── GLASS CARD ── */
+  .glass-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 40px 36px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  /* ── MESSAGE ── */
+  #message { padding-top: 0; }
+
+  .message-label {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .message-text {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.9;
+    color: rgba(255,255,255,0.9);
+    font-weight: 300;
+  }
+
+  .message-quote {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: var(--purple-light);
+    display: block;
+    margin-top: 20px;
+    font-weight: 600;
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── COUNTDOWN ── */
+  #countdown { text-align: center; }
+
+  .section-title {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--blue-light), var(--purple-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-sub {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.95rem;
+    margin-bottom: 40px;
+  }
+
+  .countdown-grid {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .countdown-unit {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(16px);
+    border-radius: 20px;
+    padding: 28px 20px 20px;
+    min-width: 110px;
+    flex: 1;
+    max-width: 140px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .countdown-unit:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px var(--glow-purple);
+  }
+
+  .countdown-number {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 800;
+    background: linear-gradient(160deg, var(--white), var(--blue-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    display: block;
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.15s;
+  }
+
+  .countdown-number.tick {
+    transform: scale(1.15);
+  }
+
+  .countdown-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  #birthday-msg {
+    display: none;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .birthday-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    background: linear-gradient(90deg, #FFD700, #FF6B6B, #A8D4F5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* ── GALLERY ── */
+  #gallery { text-align: center; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 1;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.35s, box-shadow 0.35s;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px var(--glow-blue);
+    z-index: 2;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.1);
+  }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.8rem;
+  }
+
+  .gallery-placeholder span:first-child {
+    font-size: 2.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+  }
+
+  /* ── GLOW BUTTON ── */
+  .glow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px var(--glow-blue);
+    text-decoration: none;
+  }
+
+  .glow-btn:hover {
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 0 40px var(--glow-purple), 0 0 20px var(--glow-blue);
+    transform: translateY(-2px);
+  }
+
+  /* ── NAV DOTS ── */
+  #nav-dots {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+
+  .nav-dot.active {
+    background: var(--blue-light);
+    box-shadow: 0 0 10px var(--glow-blue);
+    transform: scale(1.4);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    section { padding: 60px 16px; }
+    .glass-card { padding: 28px 20px; }
+    .countdown-unit { min-width: 80px; padding: 20px 12px 16px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    #nav-dots { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Music Button -->
+<button id="music-btn" aria-label="Play/Pause Musik" title="Play/Pause Musik">🎵</button>
+
+<!-- Nav Dots -->
+<nav id="nav-dots" aria-label="Navigasi bagian">
+  <button class="nav-dot active" data-target="hero" title="Beranda"></button>
+  <button class="nav-dot" data-target="message" title="Pesan"></button>
+  <button class="nav-dot" data-target="countdown" title="Countdown"></button>
+  <button class="nav-dot" data-target="gallery" title="Galeri"></button>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section id="hero">
+    <span class="hero-emoji">🤝</span>
+    <h1 class="hero-title">Terima Kasih Sudah Menjadi Temanku 💖</h1>
+    <p class="hero-sub">Terima kasih telah hadir dalam perjalanan hidupku. Kehadiranmu membuat hari-hariku lebih berwarna dan penuh cerita indah.</p>
+    <a href="#message" class="glow-btn">💌 Baca Pesannya</a>
+    <div class="scroll-hint">↓</div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section id="message">
+    <div class="container">
+      <div class="glass-card fade-in">
+        <p class="message-label">✨ Pesan dari Hati</p>
+        <p class="message-text">
+          Aku sangat bersyukur mengenalmu. Terima kasih karena selalu ada, mendukung, berbagi tawa, dan menjadi teman yang luar biasa. Kamu bukan sekadar teman — kamu adalah bagian dari cerita hidupku yang paling indah.
+        </p>
+        <p class="message-text" style="margin-top: 18px;">
+          Terima kasih sudah mau menjadi temanku. Kehadiranmu adalah salah satu hal terbaik yang pernah terjadi dalam hidupku. Semoga persahabatan kita terus berjalan, penuh kebahagiaan, tawa, dan kenangan indah. 💙
+        </p>
+        <span class="message-quote">
+          "Semoga persahabatan kita tetap terjaga selamanya. 🌟"
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section id="countdown">
+    <div class="container">
+      <h2 class="section-title">🎂 Menuju Hari Istimewa</h2>
+      <p class="section-sub">Countdown menuju 19 Juni 2026 — Hari yang ditunggu!</p>
+
+      <div id="countdown-display">
+        <div class="countdown-grid">
+          <div class="countdown-unit">
+            <span class="countdown-number" id="cd-days">00</span>
+            <p class="countdown-label">Hari</p>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-number" id="cd-hours">00</span>
+            <p class="countdown-label">Jam</p>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-number" id="cd-mins">00</span>
+            <p class="countdown-label">Menit</p>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-number" id="cd-secs">00</span>
+            <p class="countdown-label">Detik</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="birthday-msg" class="glass-card" style="margin-top: 30px;">
+        <p class="birthday-text">🎉 Selamat Ulang Tahun! Semoga semua impianmu tercapai! 🎂🎈</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">📸 Galeri Kenangan</h2>
+      <p class="section-sub">Momen-momen indah yang kita lewati bersama</p>
+      <div class="gallery-grid">
+        <!-- 6 placeholder slots — ganti src dengan foto nyata -->
+        <div class="gallery-item">
+          <div class="gallery-placeholder"><span>🌅</span><span>Kenangan 1</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder"><span>🌸</span><span>Kenangan 2</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder"><span>🎉</span><span>Kenangan 3</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder"><span>🌊</span><span>Kenangan 4</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder"><span>🍃</span><span>Kenangan 5</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder"><span>⭐</span><span>Kenangan 6</span></div>
+        </div>
+      </div>
+      <p style="margin-top: 20px; color: rgba(255,255,255,0.35); font-size: 0.82rem;">
+        💡 Untuk menambah foto: ganti <code style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">&lt;div class="gallery-placeholder"&gt;</code> dengan <code style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">&lt;img src="foto.jpg"&gt;</code>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat dengan penuh rasa terima kasih dan persahabatan ❤️</p>
+  <p style="margin-top: 6px; font-size: 0.78rem; opacity: 0.4;">© 2026 — Untuk Sahabatku</p>
+</footer>
+
+<script>
+// ── STARS ──────────────────────────────────────────────
+const starsCanvas = document.getElementById('stars-canvas');
+const sCtx = starsCanvas.getContext('2d');
+let stars = [];
+
+function resizeStars() {
+  starsCanvas.width = window.innerWidth;
+  starsCanvas.height = window.innerHeight;
+  initStars();
+}
+
+function initStars() {
+  stars = [];
+  const count = Math.floor((starsCanvas.width * starsCanvas.height) / 4000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * starsCanvas.width,
+      y: Math.random() * starsCanvas.height,
+      r: Math.random() * 1.8 + 0.3,
+      alpha: Math.random(),
+      speed: Math.random() * 0.008 + 0.002,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function animateStars(t) {
+  sCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+  for (const s of stars) {
+    const a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.speed * 60 + s.phase));
+    sCtx.beginPath();
+    sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    sCtx.fillStyle = `rgba(200, 220, 255, ${a})`;
+    sCtx.fill();
+  }
+  requestAnimationFrame(animateStars);
+}
+
+window.addEventListener('resize', resizeStars);
+resizeStars();
+requestAnimationFrame(animateStars);
+
+// ── COUNTDOWN ──────────────────────────────────────────
+const target = new Date('2026-06-19T00:00:00+07:00');
+const cdDays = document.getElementById('cd-days');
+const cdHours = document.getElementById('cd-hours');
+const cdMins = document.getElementById('cd-mins');
+const cdSecs = document.getElementById('cd-secs');
+const birthdayMsg = document.getElementById('birthday-msg');
+const countdownDisplay = document.getElementById('countdown-display');
+
+function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
+
+function tickNumber(el, val) {
+  el.textContent = val;
+  el.classList.remove('tick');
+  void el.offsetWidth;
+  el.classList.add('tick');
+  setTimeout(() => el.classList.remove('tick'), 150);
+}
+
+let prevSecs = -1;
+function updateCountdown() {
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    countdownDisplay.style.display = 'none';
+    birthdayMsg.style.display = 'block';
+    startConfetti();
+    return;
+  }
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  cdDays.textContent = pad(days);
+  cdHours.textContent = pad(hours);
+  cdMins.textContent = pad(mins);
+  if (secs !== prevSecs) {
+    tickNumber(cdSecs, pad(secs));
+    prevSecs = secs;
+  }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 500);
+
+// ── CONFETTI ───────────────────────────────────────────
+const confCanvas = document.getElementById('confetti-canvas');
+const cCtx = confCanvas.getContext('2d');
+let confPieces = [];
+let confActive = false;
+
+function startConfetti() {
+  confCanvas.style.display = 'block';
+  confCanvas.width = window.innerWidth;
+  confCanvas.height = window.innerHeight;
+  confPieces = Array.from({length: 140}, () => ({
+    x: Math.random() * confCanvas.width,
+    y: -20 - Math.random() * 200,
+    vx: (Math.random() - 0.5) * 4,
+    vy: Math.random() * 3 + 2,
+    color: ['#FFD700','#FF6B6B','#A8D4F5','#C4ABEE','#FFFFFF','#FF9FF3'][Math.floor(Math.random()*6)],
+    size: Math.random() * 10 + 5,
+    rot: Math.random() * 360,
+    rotSpeed: (Math.random()-0.5) * 4
+  }));
+  confActive = true;
+  animateConfetti();
+}
+
+function animateConfetti() {
+  if (!confActive) return;
+  cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+  let alive = 0;
+  for (const p of confPieces) {
+    p.x += p.vx; p.y += p.vy; p.rot += p.rotSpeed;
+    if (p.y < confCanvas.height + 20) alive++;
+    cCtx.save();
+    cCtx.translate(p.x, p.y);
+    cCtx.rotate(p.rot * Math.PI / 180);
+    cCtx.fillStyle = p.color;
+    cCtx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+    cCtx.restore();
+  }
+  if (alive > 0) requestAnimationFrame(animateConfetti);
+  else { confCanvas.style.display = 'none'; confActive = false; }
+}
+
+// ── FADE IN OBSERVER ───────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── NAV DOTS ───────────────────────────────────────────
+const sections = ['hero', 'message', 'countdown', 'gallery'];
+const dots = document.querySelectorAll('.nav-dot');
+
+dots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    document.getElementById(dot.dataset.target).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = sections.indexOf(e.target.id);
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+  });
+}, { threshold: 0.5 });
+
+sections.forEach(id => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
+
+// ── MUSIC ──────────────────────────────────────────────
+let audioCtx = null, gainNode = null, sourceNode = null, isPlaying = false;
+const musicBtn = document.getElementById('music-btn');
+
+function createMusic() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  gainNode = audioCtx.createGain();
+  gainNode.gain.value = 0.18;
+  gainNode.connect(audioCtx.destination);
+}
+
+function playMelody() {
+  createMusic();
+  if (isPlaying) { gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.5); isPlaying = false; musicBtn.textContent = '🎵'; return; }
+  gainNode.gain.setTargetAtTime(0.18, audioCtx.currentTime, 0.3);
+  isPlaying = true;
+  musicBtn.textContent = '🔊';
+  const notes = [261.6,293.7,329.6,349.2,392,440,493.9,523.3,493.9,440,392,349.2,329.6,293.7,261.6,0,329.6,349.2,392,440,493.9,523.3,587.3,523.3,493.9,440,392,349.2,329.6,293.7,261.6,0];
+  let t = audioCtx.currentTime;
+  const beatLen = 0.38;
+  function playNote(freq, when, dur) {
+    if (freq === 0) return;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0, when);
+    g.gain.linearRampToValueAtTime(0.6, when + 0.03);
+    g.gain.setTargetAtTime(0, when + dur * 0.7, 0.05);
+    osc.connect(g); g.connect(gainNode);
+    osc.start(when); osc.stop(when + dur);
+  }
+  function scheduleLoop() {
+    notes.forEach((n, i) => playNote(n, t + i * beatLen, beatLen * 0.85));
+    t += notes.length * beatLen;
+    if (isPlaying) setTimeout(scheduleLoop, (t - audioCtx.currentTime - 1) * 1000);
+  }
+  scheduleLoop();
+}
+
+musicBtn.addEventListener('click', playMelody);
+</script>
+</body>
+</html>
